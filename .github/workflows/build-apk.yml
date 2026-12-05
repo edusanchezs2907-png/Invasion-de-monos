@@ -17,9 +17,9 @@ jobs:
       - name: Armar proyecto Android
         run: |
           mkdir -p app/src/main/assets app/src/main/java/com/invasionmonos/app
-          mv index.html app/src/main/assets/index.html
+          mv "$(ls index*.html | sort -V | tail -1)" app/src/main/assets/index.html
+          mv "$(ls AndroidManifest*.xml | sort -V | tail -1)" app/src/main/AndroidManifest.xml
           mv MainActivity.java app/src/main/java/com/invasionmonos/app/MainActivity.java
-          mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           mv app-build.gradle app/build.gradle
 
       - uses: actions/setup-java@v4
